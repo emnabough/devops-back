@@ -15,12 +15,12 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
+        stage('GIT') {
             steps {
                 checkout scm
             }
         }
-        stage('Tests unitaires') {
+        stage('Tests') {
             steps {
                 sh 'mvn -B test'
             }
@@ -30,7 +30,21 @@ pipeline {
                 }
             }
         }
-        stage('Livrable') {
+        stage('SonarQube') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar'
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        stage('Package') {
             steps {
                 sh 'mvn -B package -DskipTests'
             }
