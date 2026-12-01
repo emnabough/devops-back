@@ -49,4 +49,10 @@ public class ProduitController {
         String nom = null;
         return nom.length();
     }
+
+    @GetMapping("/bug2")
+    public boolean bug2(@RequestParam String nom) {
+        int x = nom.length();
+        return nom == "test" && x == x;
+    }
 }
