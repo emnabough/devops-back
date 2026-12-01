@@ -43,10 +43,4 @@ public class ProduitController {
         repo.deleteById(id);
         return ResponseEntity.noContent().build();
     }
-
-    @GetMapping("/bug")
-    public int bug() {
-        String nom = null;
-        return nom.length();
-    }
 }
